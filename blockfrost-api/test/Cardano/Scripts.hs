@@ -32,6 +32,21 @@ spec_scripts = do
     `shouldBe`
     Right scriptRedeemerExpected
 
+  it "parses the type of a Plutus V4 script" $ do
+    eitherDecode "\"plutusV4\""
+    `shouldBe`
+    Right PlutusV4
+
+  it "parses all purposes" $ do
+    eitherDecode "[\"spend\",\"mint\",\"cert\",\"reward\",\"vote\",\"propose\",\"guard\"]"
+    `shouldBe`
+    Right [Spend, Mint, Cert, Reward, Vote, Propose, Guard]
+
+  it "parses a quantity from a string and from a number" $ do
+    eitherDecode "[\"72000000\", 72000000]"
+    `shouldBe`
+    Right [72_000_000 :: Quantity, 72_000_000]
+
   it "parses script datum sample" $ do
     eitherDecode scriptDatumSample
     `shouldBe`

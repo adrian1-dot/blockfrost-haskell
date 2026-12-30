@@ -3,7 +3,7 @@
 module Blockfrost.Types.Shared.Quantity
   where
 
-import Data.Aeson (FromJSON (..), ToJSON (..), withText)
+import Data.Aeson (FromJSON (..), ToJSON (..), Value (..), withText)
 import qualified Data.Text
 import GHC.Generics
 import Servant.API (FromHttpApiData (..), ToHttpApiData (..))
@@ -21,11 +21,15 @@ instance ToJSON Quantity where
   toJSON = toJSON . show . unQuantity
   toEncoding = toEncoding . show . unQuantity
 
+-- | Accepts a number as well, because not every service sends a string.
 instance FromJSON Quantity where
-  parseJSON = withText "quantity" $ \q -> do
-    case Text.Read.readMaybe (Data.Text.unpack q) of
-      Nothing    -> fail "Unable to read quantity as Integer"
-      Just quant -> pure quant
+  parseJSON v@(Number _) = Quantity <$> parseJSON v
+  parseJSON v = withText "quantity" parseText v
+    where
+      parseText q =
+        case Text.Read.readMaybe (Data.Text.unpack q) of
+          Nothing    -> fail "Unable to read quantity as Integer"
+          Just quant -> pure quant
 
 instance ToSample Quantity where
     toSamples = pure $ samples [37040682, 412162133]

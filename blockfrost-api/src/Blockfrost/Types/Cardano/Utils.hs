@@ -112,6 +112,9 @@ toOgmiosPurpose Spend = "spend"
 toOgmiosPurpose Mint = "mint"
 toOgmiosPurpose Cert = "publish"
 toOgmiosPurpose Reward = "withdraw"
+toOgmiosPurpose Vote = "vote"
+toOgmiosPurpose Propose = "propose"
+toOgmiosPurpose Guard = "guard"
 
 fromOgmiosPurpose
   :: Text
@@ -120,6 +123,9 @@ fromOgmiosPurpose "spend" = Right Spend
 fromOgmiosPurpose "mint" = Right Mint
 fromOgmiosPurpose "publish" = Right Cert
 fromOgmiosPurpose "withdraw" = Right Reward
+fromOgmiosPurpose "vote" = Right Vote
+fromOgmiosPurpose "propose" = Right Propose
+fromOgmiosPurpose "guard" = Right Guard
 fromOgmiosPurpose x =
   Left
     $ "Don't know how to handle Ogmios validation purpose: " 

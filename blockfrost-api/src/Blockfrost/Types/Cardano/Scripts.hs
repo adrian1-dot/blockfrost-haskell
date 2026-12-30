@@ -19,13 +19,13 @@ import Servant.Docs (ToSample (..), samples, singleSample)
 import Blockfrost.Types.Shared
 
 -- | Script type
-data ScriptType = PlutusV1 | PlutusV2 | PlutusV3 | Timelock
+data ScriptType = PlutusV1 | PlutusV2 | PlutusV3 | PlutusV4 | Timelock
   deriving stock (Show, Eq, Ord, Generic)
   deriving (FromJSON, ToJSON)
   via CustomJSON '[ConstructorTagModifier '[ToLower]] ScriptType
 
 instance ToSample ScriptType where
-  toSamples = pure $ samples [ PlutusV1, PlutusV2, Timelock ]
+  toSamples = pure $ samples [ PlutusV1, PlutusV2, PlutusV3, PlutusV4, Timelock ]
 
 -- | Script info
 data Script = Script

@@ -1,5 +1,13 @@
 # Version [next](https://github.com/blockfrost/blockfrost-haskell/compare/api-0.15.0.0...master) (2026-MM-DD)
 
+* Additions
+  * Support for networks after the Dijkstra hard fork (protocol version 12)
+    * `PlutusV4` constructor of `ScriptType`. Without it, `ProtocolParams` can't be decoded if the network has a cost model for Plutus V4.
+    * `ProtocolParams` fields for the new parameters. All of them are optional.
+    * `Guard` constructor of `ValidationPurpose`
+  * `Vote` and `Propose` constructors of `ValidationPurpose`
+  * `Quantity` can be decoded from a JSON number as well
+
 # Version [0.15.0.0](https://github.com/blockfrost/blockfrost-haskell/compare/api-0.14.0.0...api-0.15.0.0) (2026-02-02)
 
 * Changes

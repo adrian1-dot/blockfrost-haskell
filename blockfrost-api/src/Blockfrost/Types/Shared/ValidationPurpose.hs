@@ -9,12 +9,12 @@ import Servant.Docs (ToSample (..), samples)
 import Blockfrost.Types.Shared.Opts
 
 -- | Validation purpose
-data ValidationPurpose = Spend | Mint | Cert | Reward
+data ValidationPurpose = Spend | Mint | Cert | Reward | Vote | Propose | Guard
   deriving stock (Eq, Ord, Show, Generic)
   deriving (FromJSON, ToJSON)
   via CustomJSON '[ConstructorTagModifier '[ToLower]] ValidationPurpose
 
 instance ToSample ValidationPurpose where
-  toSamples = pure $ samples [ Spend, Mint, Cert, Reward ]
+  toSamples = pure $ samples [ Spend, Mint, Cert, Reward, Vote, Propose, Guard ]
 
 
