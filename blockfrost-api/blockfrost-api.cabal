@@ -166,6 +166,7 @@ test-suite blockfrost-api-tests
                      , Cardano.Utils
                      , IPFS
                      , NutLink
+                     , QuantitySpec
   build-depends:       base >= 4.7 && < 5
                      , blockfrost-api
                      , aeson

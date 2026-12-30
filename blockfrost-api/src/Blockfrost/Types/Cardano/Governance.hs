@@ -424,6 +424,32 @@ data ProposedProtocolParams = ProposedProtocolParams
   , _proposedProtocolParamsDrepDeposit                :: Maybe Lovelaces
   , _proposedProtocolParamsDrepActivity               :: Maybe Quantity
   , _proposedProtocolParamsMinFeeRefScriptCostPerByte :: Maybe Rational
+  -- Since protocol version 12 (Dijkstra). The OpenAPI schema does not have these yet. The names are those of the Iagon Insight API.
+  -- The integers are @Quantity@, which can be decoded from a string and from a number.
+  , _proposedProtocolParamsMaxRefScriptSizePerBlock :: Maybe Quantity -- ^ Maximum total size of the reference scripts in a block, in bytes
+  , _proposedProtocolParamsMaxRefScriptSizePerTx :: Maybe Quantity -- ^ Maximum total size of the reference scripts in a transaction, in bytes
+  , _proposedProtocolParamsRefScriptCostStride :: Maybe Quantity -- ^ Size of a tier of the reference script fee, in bytes
+  , _proposedProtocolParamsRefScriptCostMultiplier :: Maybe Rational -- ^ How much more a byte costs in each next tier of the reference script fee
+  , _proposedProtocolParamsMaxPledgeLeverage :: Maybe Rational -- ^ The stake that counts for the rewards of a pool is at most this multiple of its pledge
+  , _proposedProtocolParamsMinPoolMargin :: Maybe Rational -- ^ Minimum margin of a pool
+  , _proposedProtocolParamsLeiosAnnouncementPeriodLength :: Maybe Quantity -- ^ Time to announce an endorser block, in milliseconds
+  , _proposedProtocolParamsLeiosVotePeriodLength :: Maybe Quantity -- ^ Time to vote on an endorser block, in milliseconds
+  , _proposedProtocolParamsLeiosDiffusionPeriodLength :: Maybe Quantity -- ^ Time to spread an endorser block after the vote, in milliseconds
+  , _proposedProtocolParamsLeiosCommitteeSize :: Maybe Quantity -- ^ Number of pools that vote on endorser blocks
+  , _proposedProtocolParamsLeiosQuorumStakeThreshold :: Maybe Rational -- ^ Minimum fraction of the active stake that has to vote for an endorser block
+  , _proposedProtocolParamsLeiosMaxEbReferencesSize :: Maybe Quantity -- ^ Maximum size of the transaction references in an endorser block, in bytes
+  , _proposedProtocolParamsLeiosMaxEbTxsSize :: Maybe Quantity -- ^ Maximum total size of the transactions of an endorser block, in bytes
+  , _proposedProtocolParamsLeiosMaxEbExMem :: Maybe Quantity -- ^ Maximum execution memory of an endorser block
+  , _proposedProtocolParamsLeiosMaxEbExSteps :: Maybe Quantity -- ^ Maximum execution steps of an endorser block
+  , _proposedProtocolParamsLeiosMaxRefScriptSizePerEb :: Maybe Quantity -- ^ Maximum total size of the reference scripts of an endorser block, in bytes
+  , _proposedProtocolParamsPerasMinCandidateBlockAge :: Maybe Quantity -- ^ Minimum age of a block that can be voted on in a Peras round, in slots
+  , _proposedProtocolParamsPerasHealingFactor :: Maybe Rational -- ^ Used for the length of the cooldown period of Peras
+  , _proposedProtocolParamsPerasCertBoost :: Maybe Quantity -- ^ Extra weight that a Peras certificate gives to a block
+  , _proposedProtocolParamsPerasTargetCommitteeSize :: Maybe Quantity -- ^ Target size of the Peras committee
+  , _proposedProtocolParamsPerasBootstrapRound :: Maybe Quantity -- ^ Round in which Peras votes are started by hand
+  , _proposedProtocolParamsPerasQuorumThresholdSafetyMargin :: Maybe Rational -- ^ Added to the quorum of 75% of Peras
+  , _proposedProtocolParamsRefInputsCostPerMultiAssetByte :: Maybe Quantity -- ^ Fee per byte of native assets in reference inputs, in Lovelaces
+  , _proposedProtocolParamsRefInputsCostPerDatumByte :: Maybe Quantity -- ^ Fee per byte of datums in reference inputs, in Lovelaces
   }
   deriving stock (Show, Eq, Generic)
   deriving (FromJSON, ToJSON)
@@ -493,6 +519,30 @@ instance ToSample ProposedProtocolParams where
       , _proposedProtocolParamsDrepDeposit = Just 500000000
       , _proposedProtocolParamsDrepActivity = Just 20
       , _proposedProtocolParamsMinFeeRefScriptCostPerByte = Just 15
+      , _proposedProtocolParamsMaxRefScriptSizePerBlock = Just 1048576
+      , _proposedProtocolParamsMaxRefScriptSizePerTx = Just 204800
+      , _proposedProtocolParamsRefScriptCostStride = Just 25600
+      , _proposedProtocolParamsRefScriptCostMultiplier = Just 1.2
+      , _proposedProtocolParamsMaxPledgeLeverage = Nothing
+      , _proposedProtocolParamsMinPoolMargin = Just 0
+      , _proposedProtocolParamsLeiosAnnouncementPeriodLength = Just 1000
+      , _proposedProtocolParamsLeiosVotePeriodLength = Just 4000
+      , _proposedProtocolParamsLeiosDiffusionPeriodLength = Just 7000
+      , _proposedProtocolParamsLeiosCommitteeSize = Just 600
+      , _proposedProtocolParamsLeiosQuorumStakeThreshold = Just 0.75
+      , _proposedProtocolParamsLeiosMaxEbReferencesSize = Just 40000
+      , _proposedProtocolParamsLeiosMaxEbTxsSize = Just 260000
+      , _proposedProtocolParamsLeiosMaxEbExMem = Just 720000000
+      , _proposedProtocolParamsLeiosMaxEbExSteps = Just 200000000000
+      , _proposedProtocolParamsLeiosMaxRefScriptSizePerEb = Just 4000000
+      , _proposedProtocolParamsPerasMinCandidateBlockAge = Just 90
+      , _proposedProtocolParamsPerasHealingFactor = Just 0.5
+      , _proposedProtocolParamsPerasCertBoost = Just 15
+      , _proposedProtocolParamsPerasTargetCommitteeSize = Just 800
+      , _proposedProtocolParamsPerasBootstrapRound = Nothing
+      , _proposedProtocolParamsPerasQuorumThresholdSafetyMargin = Just 0.05
+      , _proposedProtocolParamsRefInputsCostPerMultiAssetByte = Just 0
+      , _proposedProtocolParamsRefInputsCostPerDatumByte = Just 0
       }
 
 -- | Parameter proposal details

@@ -6,7 +6,8 @@
 module Cardano.Epochs
   where
 
-import Data.Aeson (decode, eitherDecode, encode)
+import Data.Aeson (Value (..), decode, eitherDecode, encode, toJSON)
+import qualified Data.Aeson.KeyMap
 import qualified Data.Map
 import Data.Text (Text)
 import qualified Money
@@ -63,6 +64,24 @@ spec_epochs = do
     (eitherDecode . encode =<< (eitherDecode protocolParamsDijkstraSample :: Either String ProtocolParams))
     `shouldBe`
     (eitherDecode protocolParamsDijkstraSample :: Either String ProtocolParams)
+
+  -- These are null or equal in the sample, so a wrong name would go unnoticed there.
+  it "parses protocol params that are null or equal on Preview" $ do
+    let params = withParams
+          [ ("max_pledge_leverage", Number 12.5)
+          , ("peras_bootstrap_round", Number 100)
+          , ("ref_inputs_cost_per_multi_asset_byte", Number 1)
+          , ("ref_inputs_cost_per_datum_byte", Number 2)
+          ]
+    (_protocolParamsMaxPledgeLeverage <$> params) `shouldBe` Right (Just 12.5)
+    (_protocolParamsPerasBootstrapRound <$> params) `shouldBe` Right (Just 100)
+    (_protocolParamsRefInputsCostPerMultiAssetByte <$> params) `shouldBe` Right (Just 1)
+    (_protocolParamsRefInputsCostPerDatumByte <$> params) `shouldBe` Right (Just 2)
+
+  it "parses an integer protocol param that is a string" $ do
+    (_protocolParamsRefScriptCostStride <$> withParams [("ref_script_cost_stride", toJSON ("25600" :: Text))])
+    `shouldBe`
+    Right (Just 25600)
 
   it "parses stake distribution sample" $ do
     eitherDecode stakeDistributionSample
@@ -302,6 +321,11 @@ protocolParamsExpected =
     , _protocolParamsRefInputsCostPerMultiAssetByte = Nothing
     , _protocolParamsRefInputsCostPerDatumByte = Nothing
     }
+
+-- | The Dijkstra sample with other values for some keys
+withParams changes = do
+  sample <- eitherDecode protocolParamsDijkstraSample
+  eitherDecode (encode (Data.Aeson.KeyMap.fromList changes <> sample)) :: Either String ProtocolParams
 
 -- | From the Preview network, with shorter cost models
 protocolParamsDijkstraSample = [r|

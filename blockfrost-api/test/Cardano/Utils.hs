@@ -28,6 +28,15 @@ spec_scripts = do
     `shouldBe`
     Right txEvalExpected
 
+  it "parses and encodes the validators of the governance and guard purposes" $ do
+    let validators =
+          [ TxEvalValidator Vote 0
+          , TxEvalValidator Propose 1
+          , TxEvalValidator Guard 2
+          ]
+    eitherDecode "[\"vote:0\",\"propose:1\",\"guard:2\"]" `shouldBe` Right validators
+    encode validators `shouldBe` "[\"vote:0\",\"propose:1\",\"guard:2\"]"
+
   it "fails to parse tx eval error" $ do
     eitherDecode txEvalErrorSample
     `shouldSatisfy`

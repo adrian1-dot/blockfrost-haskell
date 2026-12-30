@@ -42,11 +42,6 @@ spec_scripts = do
     `shouldBe`
     Right [Spend, Mint, Cert, Reward, Vote, Propose, Guard]
 
-  it "parses a quantity from a string and from a number" $ do
-    eitherDecode "[\"72000000\", 72000000]"
-    `shouldBe`
-    Right [72_000_000 :: Quantity, 72_000_000]
-
   it "parses script datum sample" $ do
     eitherDecode scriptDatumSample
     `shouldBe`

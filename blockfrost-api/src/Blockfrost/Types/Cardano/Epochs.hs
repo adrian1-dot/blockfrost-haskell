@@ -112,28 +112,29 @@ data ProtocolParams = ProtocolParams
   , _protocolParamsDrepDeposit :: Maybe Lovelaces
   , _protocolParamsDrepActivity :: Maybe Quantity
   , _protocolParamsMinFeeRefScriptCostPerByte :: Maybe Rational
-  -- Since protocol version 12 (Dijkstra)
-  , _protocolParamsMaxRefScriptSizePerBlock :: Maybe Integer -- ^ Maximum total size of the reference scripts in a block, in bytes
-  , _protocolParamsMaxRefScriptSizePerTx :: Maybe Integer -- ^ Maximum total size of the reference scripts in a transaction, in bytes
-  , _protocolParamsRefScriptCostStride :: Maybe Integer -- ^ Size of a tier of the reference script fee, in bytes
+  -- Since protocol version 12 (Dijkstra). The OpenAPI schema does not have these yet. The names are those of the Iagon Insight API.
+  -- The integers are @Quantity@, which can be decoded from a string and from a number.
+  , _protocolParamsMaxRefScriptSizePerBlock :: Maybe Quantity -- ^ Maximum total size of the reference scripts in a block, in bytes
+  , _protocolParamsMaxRefScriptSizePerTx :: Maybe Quantity -- ^ Maximum total size of the reference scripts in a transaction, in bytes
+  , _protocolParamsRefScriptCostStride :: Maybe Quantity -- ^ Size of a tier of the reference script fee, in bytes
   , _protocolParamsRefScriptCostMultiplier :: Maybe Rational -- ^ How much more a byte costs in each next tier of the reference script fee
-  , _protocolParamsMaxPledgeLeverage :: Maybe Rational -- ^ Maximum ratio of the stake of a pool to its pledge. @Nothing@ also if there is no maximum
+  , _protocolParamsMaxPledgeLeverage :: Maybe Rational -- ^ The stake that counts for the rewards of a pool is at most this multiple of its pledge. @Nothing@ also if there is no maximum
   , _protocolParamsMinPoolMargin :: Maybe Rational -- ^ Minimum margin of a pool
-  , _protocolParamsLeiosAnnouncementPeriodLength :: Maybe Integer -- ^ Time to announce an endorser block, in milliseconds
-  , _protocolParamsLeiosVotePeriodLength :: Maybe Integer -- ^ Time to vote on an endorser block, in milliseconds
-  , _protocolParamsLeiosDiffusionPeriodLength :: Maybe Integer -- ^ Time to spread an endorser block after the vote, in milliseconds
-  , _protocolParamsLeiosCommitteeSize :: Maybe Integer -- ^ Number of pools that vote on endorser blocks
+  , _protocolParamsLeiosAnnouncementPeriodLength :: Maybe Quantity -- ^ Time to announce an endorser block, in milliseconds
+  , _protocolParamsLeiosVotePeriodLength :: Maybe Quantity -- ^ Time to vote on an endorser block, in milliseconds
+  , _protocolParamsLeiosDiffusionPeriodLength :: Maybe Quantity -- ^ Time to spread an endorser block after the vote, in milliseconds
+  , _protocolParamsLeiosCommitteeSize :: Maybe Quantity -- ^ Number of pools that vote on endorser blocks
   , _protocolParamsLeiosQuorumStakeThreshold :: Maybe Rational -- ^ Minimum fraction of the active stake that has to vote for an endorser block
-  , _protocolParamsLeiosMaxEbReferencesSize :: Maybe Integer -- ^ Maximum size of the transaction references in an endorser block, in bytes
-  , _protocolParamsLeiosMaxEbTxsSize :: Maybe Integer -- ^ Maximum total size of the transactions of an endorser block, in bytes
+  , _protocolParamsLeiosMaxEbReferencesSize :: Maybe Quantity -- ^ Maximum size of the transaction references in an endorser block, in bytes
+  , _protocolParamsLeiosMaxEbTxsSize :: Maybe Quantity -- ^ Maximum total size of the transactions of an endorser block, in bytes
   , _protocolParamsLeiosMaxEbExMem :: Maybe Quantity -- ^ Maximum execution memory of an endorser block
   , _protocolParamsLeiosMaxEbExSteps :: Maybe Quantity -- ^ Maximum execution steps of an endorser block
-  , _protocolParamsLeiosMaxRefScriptSizePerEb :: Maybe Integer -- ^ Maximum total size of the reference scripts of an endorser block, in bytes
-  , _protocolParamsPerasMinCandidateBlockAge :: Maybe Integer -- ^ Minimum age of a block that can be voted on in a Peras round, in slots
+  , _protocolParamsLeiosMaxRefScriptSizePerEb :: Maybe Quantity -- ^ Maximum total size of the reference scripts of an endorser block, in bytes
+  , _protocolParamsPerasMinCandidateBlockAge :: Maybe Quantity -- ^ Minimum age of a block that can be voted on in a Peras round, in slots
   , _protocolParamsPerasHealingFactor :: Maybe Rational -- ^ Used for the length of the cooldown period of Peras
-  , _protocolParamsPerasCertBoost :: Maybe Integer -- ^ Extra weight that a Peras certificate gives to a block
-  , _protocolParamsPerasTargetCommitteeSize :: Maybe Integer -- ^ Target size of the Peras committee
-  , _protocolParamsPerasBootstrapRound :: Maybe Integer -- ^ Round in which Peras votes are started by hand. @Nothing@ also if there is none
+  , _protocolParamsPerasCertBoost :: Maybe Quantity -- ^ Extra weight that a Peras certificate gives to a block
+  , _protocolParamsPerasTargetCommitteeSize :: Maybe Quantity -- ^ Target size of the Peras committee
+  , _protocolParamsPerasBootstrapRound :: Maybe Quantity -- ^ Round in which Peras votes are started by hand. @Nothing@ also if there is none
   , _protocolParamsPerasQuorumThresholdSafetyMargin :: Maybe Rational -- ^ Added to the quorum of 75% of Peras
   , _protocolParamsRefInputsCostPerMultiAssetByte :: Maybe Quantity -- ^ Fee per byte of native assets in reference inputs, in Lovelaces
   , _protocolParamsRefInputsCostPerDatumByte :: Maybe Quantity -- ^ Fee per byte of datums in reference inputs, in Lovelaces
@@ -160,7 +161,7 @@ instance ToSample ProtocolParams where
       , _protocolParamsTau = 0.2
       , _protocolParamsDecentralisationParam = 0.5
       , _protocolParamsExtraEntropy = Nothing
-      , _protocolParamsProtocolMajorVer = 2
+      , _protocolParamsProtocolMajorVer = 12
       , _protocolParamsProtocolMinorVer = 0
       , _protocolParamsMinUtxo = 1000000
       , _protocolParamsMinPoolCost = 340000000
@@ -311,6 +312,18 @@ costModelsSample = CostModels
           , ("addInteger-cpu-arguments-slope", 0)
           ]
         )
+      , (PlutusV3
+        , Data.Map.fromList
+          [ ("addInteger-cpu-arguments-intercept", 197209)
+          , ("addInteger-cpu-arguments-slope", 0)
+          ]
+        )
+      , (PlutusV4
+        , Data.Map.fromList
+          [ ("addInteger-cpu-arguments-intercept", 197209)
+          , ("addInteger-cpu-arguments-slope", 0)
+          ]
+        )
       ]
 
 instance ToSample CostModels where
@@ -325,6 +338,16 @@ costModelsRawSample = CostModelsRaw
           ]
         )
       , (PlutusV2
+        , [ 197209
+          , 0
+          ]
+        )
+      , (PlutusV3
+        , [ 197209
+          , 0
+          ]
+        )
+      , (PlutusV4
         , [ 197209
           , 0
           ]

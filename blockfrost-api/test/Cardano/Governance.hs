@@ -63,6 +63,39 @@ spec_epochs = do
     `shouldBe`
     Right paramProposalExpected
 
+  it "parses each Dijkstra param of a proposal" $ do
+    let params :: [(Text, ProposedProtocolParams -> Maybe Integer)]
+        params =
+            [ ("max_ref_script_size_per_block", fmap unQuantity . _proposedProtocolParamsMaxRefScriptSizePerBlock)
+            , ("max_ref_script_size_per_tx", fmap unQuantity . _proposedProtocolParamsMaxRefScriptSizePerTx)
+            , ("ref_script_cost_stride", fmap unQuantity . _proposedProtocolParamsRefScriptCostStride)
+            , ("ref_script_cost_multiplier", fmap round . _proposedProtocolParamsRefScriptCostMultiplier)
+            , ("max_pledge_leverage", fmap round . _proposedProtocolParamsMaxPledgeLeverage)
+            , ("min_pool_margin", fmap round . _proposedProtocolParamsMinPoolMargin)
+            , ("leios_announcement_period_length", fmap unQuantity . _proposedProtocolParamsLeiosAnnouncementPeriodLength)
+            , ("leios_vote_period_length", fmap unQuantity . _proposedProtocolParamsLeiosVotePeriodLength)
+            , ("leios_diffusion_period_length", fmap unQuantity . _proposedProtocolParamsLeiosDiffusionPeriodLength)
+            , ("leios_committee_size", fmap unQuantity . _proposedProtocolParamsLeiosCommitteeSize)
+            , ("leios_quorum_stake_threshold", fmap round . _proposedProtocolParamsLeiosQuorumStakeThreshold)
+            , ("leios_max_eb_references_size", fmap unQuantity . _proposedProtocolParamsLeiosMaxEbReferencesSize)
+            , ("leios_max_eb_txs_size", fmap unQuantity . _proposedProtocolParamsLeiosMaxEbTxsSize)
+            , ("leios_max_eb_ex_mem", fmap unQuantity . _proposedProtocolParamsLeiosMaxEbExMem)
+            , ("leios_max_eb_ex_steps", fmap unQuantity . _proposedProtocolParamsLeiosMaxEbExSteps)
+            , ("leios_max_ref_script_size_per_eb", fmap unQuantity . _proposedProtocolParamsLeiosMaxRefScriptSizePerEb)
+            , ("peras_min_candidate_block_age", fmap unQuantity . _proposedProtocolParamsPerasMinCandidateBlockAge)
+            , ("peras_healing_factor", fmap round . _proposedProtocolParamsPerasHealingFactor)
+            , ("peras_cert_boost", fmap unQuantity . _proposedProtocolParamsPerasCertBoost)
+            , ("peras_target_committee_size", fmap unQuantity . _proposedProtocolParamsPerasTargetCommitteeSize)
+            , ("peras_bootstrap_round", fmap unQuantity . _proposedProtocolParamsPerasBootstrapRound)
+            , ("peras_quorum_threshold_safety_margin", fmap round . _proposedProtocolParamsPerasQuorumThresholdSafetyMargin)
+            , ("ref_inputs_cost_per_multi_asset_byte", fmap unQuantity . _proposedProtocolParamsRefInputsCostPerMultiAssetByte)
+            , ("ref_inputs_cost_per_datum_byte", fmap unQuantity . _proposedProtocolParamsRefInputsCostPerDatumByte)
+            ]
+        values = Data.Map.fromList $ zip (map fst params) [1 :: Integer ..]
+    case eitherDecode (encode values) of
+      Left e -> expectationFailure e
+      Right proposed -> map (($ proposed) . snd) params `shouldBe` map Just [1 .. 24]
+
   it "parses WithdrawalProposals sample" $ do
     eitherDecode withdrawalProposalSample
     `shouldBe`
@@ -604,6 +637,30 @@ paramProposalExpected =
         , _proposedProtocolParamsDrepDeposit = Just 500000000
         , _proposedProtocolParamsDrepActivity = Just 20
         , _proposedProtocolParamsMinFeeRefScriptCostPerByte = Just 15
+        , _proposedProtocolParamsMaxRefScriptSizePerBlock = Nothing
+        , _proposedProtocolParamsMaxRefScriptSizePerTx = Nothing
+        , _proposedProtocolParamsRefScriptCostStride = Nothing
+        , _proposedProtocolParamsRefScriptCostMultiplier = Nothing
+        , _proposedProtocolParamsMaxPledgeLeverage = Nothing
+        , _proposedProtocolParamsMinPoolMargin = Nothing
+        , _proposedProtocolParamsLeiosAnnouncementPeriodLength = Nothing
+        , _proposedProtocolParamsLeiosVotePeriodLength = Nothing
+        , _proposedProtocolParamsLeiosDiffusionPeriodLength = Nothing
+        , _proposedProtocolParamsLeiosCommitteeSize = Nothing
+        , _proposedProtocolParamsLeiosQuorumStakeThreshold = Nothing
+        , _proposedProtocolParamsLeiosMaxEbReferencesSize = Nothing
+        , _proposedProtocolParamsLeiosMaxEbTxsSize = Nothing
+        , _proposedProtocolParamsLeiosMaxEbExMem = Nothing
+        , _proposedProtocolParamsLeiosMaxEbExSteps = Nothing
+        , _proposedProtocolParamsLeiosMaxRefScriptSizePerEb = Nothing
+        , _proposedProtocolParamsPerasMinCandidateBlockAge = Nothing
+        , _proposedProtocolParamsPerasHealingFactor = Nothing
+        , _proposedProtocolParamsPerasCertBoost = Nothing
+        , _proposedProtocolParamsPerasTargetCommitteeSize = Nothing
+        , _proposedProtocolParamsPerasBootstrapRound = Nothing
+        , _proposedProtocolParamsPerasQuorumThresholdSafetyMargin = Nothing
+        , _proposedProtocolParamsRefInputsCostPerMultiAssetByte = Nothing
+        , _proposedProtocolParamsRefInputsCostPerDatumByte = Nothing
         }
     }
 
